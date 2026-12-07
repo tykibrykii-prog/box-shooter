@@ -1,91 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <title>ЯДРО — 3D шутер</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Shooter</title>
 </head>
 <body>
-  <div id="menu" class="scr">
-    <svg width="0" height="0" style="position:absolute">
-      <defs>
-        <g id="sol">
-          <rect x="40" y="188" width="17" height="86" rx="6" fill="#232b38"/>
-          <rect x="62" y="188" width="17" height="86" rx="6" fill="#232b38"/>
-          <rect x="36" y="266" width="26" height="15" rx="5" fill="#0d0f14"/>
-          <rect x="60" y="266" width="26" height="15" rx="5" fill="#0d0f14"/>
-          <path d="M32 98Q60 86 88 98L92 196H28Z" fill="currentColor" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
-          <rect x="40" y="132" width="16" height="22" rx="3" fill="#000" opacity=".28"/>
-          <rect x="64" y="132" width="16" height="22" rx="3" fill="#000" opacity=".28"/>
-          <rect x="28" y="186" width="64" height="10" fill="#111"/>
-          <circle cx="60" cy="68" r="17" fill="#e0b894"/>
-          <path d="M39 68Q38 36 60 36Q82 36 81 68L74 62H46Z" fill="currentColor" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
-          <rect x="36" y="62" width="48" height="6" rx="3" fill="#000" opacity=".3"/>
-          <rect x="48" y="70" width="24" height="5" rx="2" fill="#10151f"/>
-          <path d="M32 102L16 128L32 140L44 112Z" fill="currentColor" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
-          <rect x="22" y="121" width="22" height="15" rx="3" fill="#2a2018"/>
-          <rect x="30" y="124" width="88" height="9" rx="3" fill="#15171c"/>
-          <rect x="62" y="132" width="9" height="20" rx="2" fill="#15171c"/>
-          <path d="M84 104L98 124L90 134L74 116Z" fill="currentColor" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
-          <rect x="88" y="121" width="13" height="13" rx="6" fill="#e0b894"/>
-        </g>
-      </defs>
-    </svg>
-    <svg class="sd l" viewBox="0 0 120 300"><use href="#sol"/></svg>
-    <svg class="sd r" viewBox="0 0 120 300"><use href="#sol"/></svg>
-    <h1>ЯДРО<span>·ШУТЕР</span></h1>
-    <div class="pn">
-      <h3>Режим</h3>
-      <div class="row" id="modes"></div>
-      <h3>Карта</h3>
-      <div class="row" id="maps"></div>
-      <h3>Сложность ботов</h3>
-      <div class="row" id="diffs"></div>
-      <h3>Противники</h3>
-      <div class="row" id="cnts"></div>
-      <div class="row">
-        <button class="big" id="play"><i class="ic rifle"></i> ИГРАТЬ</button>
-        <button class="big" id="shopb" style="background:#2a3244;border-color:#3a4560"><i class="ic bomb"></i> <span id="mb"></span></button>
-      </div>
-      <p id="hint"></p>
-    </div>
-  </div>
-
-  <div id="shop" class="scr hide">
-    <h2>МАГАЗИН</h2>
-    <div id="bal" style="font:700 16px system-ui;color:#ffd35a"></div>
-    <div id="goods" class="row"></div>
-    <button id="shback">Назад</button>
-  </div>
-
-  <div id="ov" class="scr hide">
-    <h2 id="ovt"></h2>
-    <p id="ovs"></p>
-    <button class="big" id="res"></button>
-    <button id="tomenu">В меню</button>
-  </div>
-
-  <div id="hud" class="hide">
-    <div id="ch"></div>
-    <div id="hm">✕</div>
-    <div id="dmg"></div>
-    <div id="sc"></div>
-    <div id="msg"></div>
-    <div id="wb"></div>
-    <div id="mn"></div>
-    <div id="am"></div>
-    <div id="hp"><b></b><div><i></i></div></div>
-  </div>
-
-  <div id="joy"><div id="knob"></div></div>
-  <button class="tb" id="gr" style="display:none"><i class="ic bomb"></i></button>
-  <div id="rot">🔄<br>Поверните телефон горизонтально</div>
-  <button class="tb hide" id="fire"><i class="ic rifle"></i></button>
-  <button class="tb hide" id="rel">⟳</button>
-  <button class="tb hide" id="pb">II</button>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="script.js"></script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
 </body>
 </html>

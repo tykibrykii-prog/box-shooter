@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #080b12;
+    font-family: Arial, sans-serif;
+}
+
+canvas {
+    display: block;
+}
+
+#fps {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    color: #00ff9d;
+    font-size: 14px;
+    font-family: monospace;
+    z-index: 10;
+}
+
+#crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    width: 6px;
+    height: 6px;
+
+    border: 1px solid white;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+
+#game-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(90deg, rgba(5, 8, 15, 0.97), rgba(5, 8, 15, 0.65)),
+        radial-gradient(circle at 75% 50%, #26364d, #080b12 65%);
+
+    color: #e8ecf4;
+    font-family: Arial, sans-serif;
+}
+
+.menu-panel {
+    width: min(480px, 90%);
+    padding: 40px;
+    border-left: 3px solid #ff5a36;
+    background: rgba(13, 18, 29, 0.88);
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.4);
+}
+
+.menu-brand {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.menu-brand span {
+    color: #ff5a36;
+}
+
+.menu-subtitle {
+    margin-top: 8px;
+    color: #8994a8;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 45px;
+}
+
+.menu-button {
+    width: 100%;
+    padding: 17px 20px;
+
+    border: 1px solid #394457;
+    background: #171f2d;
+
+    color: #e8ecf4;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-button:hover {
+    border-color: #ff5a36;
+    background: #242e40;
+    padding-left: 27px;
+}
+
+.menu-button.primary {
+    border-color: #ff5a36;
+    background: #ff5a36;
+    color: white;
+}
+
+.menu-button.primary:hover {
+    background: #ff704f;
+}
+
+.menu-footer {
+    margin-top: 45px;
+    color: #687386;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.settings-panel {
+    max-width: 520px;
+}
+
+.setting {
+    margin-top: 35px;
+}
+
+.setting label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+
+    color: #c5cede;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.setting label span {
+    color: #ff704f;
+    font-family: monospace;
+}
+
+.setting input {
+    width: 100%;
+    accent-color: #ff5a36;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .menu-panel {
+        padding: 25px;
+    }
+
+    .menu-brand {
+        font-size: 32px;
+    }
+}
+
+
+#health-hud {
+    position: fixed;
+    bottom: 35px;
+    left: 30px;
+
+    color: #55e69a;
+    font-family: monospace;
+    font-size: 22px;
+    font-weight: bold;
+
+    text-shadow: 0 2px 8px black;
+    z-index: 10;
+}
+
+#ammo-hud {
+    position: fixed;
+    bottom: 35px;
+    right: 35px;
+
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 28px;
+    font-weight: bold;
+
+    text-shadow: 0 2px 8px black;
+    z-index: 10;
+}
