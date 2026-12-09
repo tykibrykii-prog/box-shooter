@@ -113,6 +113,15 @@ export default class Weapon {
         this.notifyAmmoChanged();
     }
 
+    reset() {
+        this.cooldown = 0;
+        this.ammo = this.magazineSize;
+        this.reserveAmmo = 60;
+        this.reloadTimer = 0;
+        this.isReloading = false;
+        this.notifyAmmoChanged();
+    }
+
     notifyAmmoChanged() {
         if (this.onAmmoChanged) {
             this.onAmmoChanged();

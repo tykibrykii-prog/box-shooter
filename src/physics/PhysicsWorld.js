@@ -1,3 +1,4 @@
+
 import RAPIER from "@dimforge/rapier3d-compat";
 
 export default class PhysicsWorld {
@@ -17,48 +18,81 @@ export default class PhysicsWorld {
 
         this.createGround();
         this.createObstacles();
+        this.createWalls();
     }
 
     createGround() {
-        const bodyDesc = this.RAPIER.RigidBodyDesc.fixed()
-            .setTranslation(0, -0.6, 0);
+        const body = this.world.createRigidBody(
+            this.RAPIER.RigidBodyDesc.fixed()
+                .setTranslation(0, -0.6, 0)
+        );
 
-        const body = this.world.createRigidBody(bodyDesc);
+        this.world.createCollider(
+            this.RAPIER.ColliderDesc
+                .cuboid(30, 0.1, 30)
+                .setFriction(0.8),
+            body
+        );
+    }
+
+    createBox(x, y, z, sx, sy, sz) {
+        const body = this.world.createRigidBody(
+            this.RAPIER.RigidBodyDesc.fixed()
+                .setTranslation(x, y, z)
+        );
 
         const collider = this.RAPIER.ColliderDesc
-            .cuboid(100, 0.1, 100)
-            .setFriction(0.8);
+            .cuboid(sx / 2, sy / 2, sz / 2)
+            .setFriction(0.7);
 
         this.world.createCollider(collider, body);
     }
 
     createObstacles() {
-        const positions = [
-            [0, 0.5, 0],
-            [5, 0.5, -5],
-            [-5, 0.5, -5],
-            [5, 0.5, 5],
-            [-5, 0.5, 5]
+        const obstacles = [
+            [0, 0.5, 0, 2, 2, 2],
+            [5, 0.5, -5, 2, 2, 2],
+            [-5, 0.5, -5, 2, 2, 2],
+            [5, 0.5, 5, 2, 2, 2],
+            [-5, 0.5, 5, 2, 2, 2],
+
+            [0, 0.5, -12, 5, 1, 1],
+            [0, 0.5, 12, 5, 1, 1],
+
+            [-12, 0.5, 0, 1, 1, 5],
+            [12, 0.5, 0, 1, 1, 5],
+
+            [-15, 0.5, -12, 4, 1, 1],
+            [15, 0.5, 12, 4, 1, 1],
+
+            [-18, 0.5, 5, 2, 2, 2],
+            [18, 0.5, -5, 2, 2, 2],
+
+            [-8, 0.5, 19, 3, 1, 1],
+            [8, 0.5, -19, 3, 1, 1]
         ];
 
-        for (const [x, y, z] of positions) {
-            const bodyDesc = this.RAPIER.RigidBodyDesc.fixed()
-                .setTranslation(x, y, z);
-
-            const body = this.world.createRigidBody(bodyDesc);
-
-            const collider = this.RAPIER.ColliderDesc
-                .cuboid(1, 1, 1)
-                .setFriction(0.7);
-
-            this.world.createCollider(collider, body);
+        for (const obstacle of obstacles) {
+            this.createBox(...obstacle);
         }
+    }
+
+    createWalls() {
+        this.createBox(0, 2, -30, 60, 4, 1);
+        this.createBox(0, 2, 30, 60, 4, 1);
+
+        this.createBox(-30, 2, 0, 1, 4, 60);
+        this.createBox(30, 2, 0, 1, 4, 60);
     }
 
     step(delta) {
         if (!this.world) return;
 
-        this.world.timestep = delta;
+        const timestep = Number.isFinite(delta)
+            ? Math.min(Math.max(delta, 1 / 240), 1 / 30)
+            : 1 / 60;
+
+        this.world.timestep = timestep;
         this.world.step();
     }
 }

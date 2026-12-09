@@ -1,12 +1,40 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Box Shooter</title>
+    <meta name="theme-color" content="#080a0b">
+    <meta name="description" content="Enter the arena. Hold your ground. Box Shooter tactical combat simulation.">
+    <title>BOX SHOOTER | Combat Protocol</title>
 </head>
 <body>
     <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <script>
+        const fromBuildOutput = window.location.pathname
+            .replaceAll("\\", "/")
+            .split("/")
+            .includes("dist");
+        const unbuiltBaseMarker = ["%", "BASE_URL", "%"].join("");
+        const isUnbuiltGithubPages = window.location.hostname.endsWith(".github.io") &&
+            "%BASE_URL%" === unbuiltBaseMarker;
+        const assetRoot = window.location.protocol === "file:"
+            ? (fromBuildOutput ? "./" : "./public/")
+            : (isUnbuiltGithubPages ? "./public/" : "%BASE_URL%");
+
+        const stylesheet = document.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = `${assetRoot}box-shooter.css`;
+        document.head.appendChild(stylesheet);
+
+        const gameScript = document.createElement("script");
+        gameScript.src = `${assetRoot}box-shooter.js`;
+        gameScript.onerror = () => {
+            const message = document.createElement("p");
+            message.textContent = "Game bundle missing. Run npm run build first.";
+            message.style.cssText = "position:fixed;inset:50% 16px auto;transform:translateY(-50%);color:#fff;text-align:center;font:16px sans-serif";
+            document.body.appendChild(message);
+        };
+        document.body.appendChild(gameScript);
+    </script>
 </body>
 </html>

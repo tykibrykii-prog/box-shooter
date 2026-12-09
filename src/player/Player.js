@@ -1,3 +1,4 @@
+
 export default class Player {
     constructor(camera, input, physics) {
         this.camera = camera;
@@ -45,13 +46,30 @@ export default class Player {
         this.controller.enableSnapToGround(0.2);
         this.controller.setMaxSlopeClimbAngle(Math.PI / 4);
 
-        this.camera.position.set(0, 1.05, 8);
         this.camera.rotation.order = "YXZ";
+        this.syncPosition();
     }
 
     update(delta) {
         this.updateLook();
         this.updateMovement(delta);
+    }
+
+    prepareMovement(delta) {
+        this.updateMovement(delta);
+    }
+
+    reset() {
+        if (!this.body) return;
+
+        this.verticalVelocity = 0;
+        this.canJump = false;
+        this.yaw = 0;
+        this.pitch = 0;
+        this.camera.rotation.set(0, 0, 0, "YXZ");
+        this.body.setTranslation({ x: 0, y: 0.4, z: 8 }, true);
+        this.body.setNextKinematicTranslation({ x: 0, y: 0.4, z: 8 });
+        this.syncPosition();
     }
 
     updateLook() {
@@ -76,8 +94,6 @@ export default class Player {
     }
 
     updateMovement(delta) {
-        const RAPIER = this.physics.RAPIER;
-
         let forward = 0;
         let right = 0;
 
@@ -86,6 +102,9 @@ export default class Player {
 
         if (this.input.isDown("KeyD")) right += 1;
         if (this.input.isDown("KeyA")) right -= 1;
+
+        forward += this.input.touchAxes.forward;
+        right += this.input.touchAxes.right;
 
         const length = Math.hypot(forward, right);
 
@@ -106,10 +125,8 @@ export default class Player {
             -Math.cos(this.yaw) * forward -
             Math.sin(this.yaw) * right;
 
-
         const grounded = this.controller.computedGrounded();
 
-        // Всегда считываем нажатие, даже если игрок в воздухе.
         const jumpPressed = this.input.consumePressed("Space");
 
         if (grounded && this.verticalVelocity <= 0) {
@@ -121,7 +138,6 @@ export default class Player {
             this.verticalVelocity = this.jumpForce;
             this.canJump = false;
         }
-
 
         this.verticalVelocity -= 9.81 * delta;
 
@@ -153,8 +169,10 @@ export default class Player {
         }
 
         this.body.setNextKinematicTranslation(nextPosition);
+    }
 
-        this.physics.step(delta);
+    syncPosition() {
+        if (!this.body) return;
 
         const position = this.body.translation();
 

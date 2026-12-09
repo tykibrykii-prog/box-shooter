@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-    base: "/box-shooter/",
+    base: process.env.VITE_BASE_PATH || "/box-shooter/",
     build: {
         outDir: "dist"
     }
