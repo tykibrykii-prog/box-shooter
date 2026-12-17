@@ -1,3 +1,5 @@
+/// © Copyright by Nechi. All rights reserved.
+
 import "./styles/main.css";
 import Game from "./core/Game.js";
 
