@@ -1,3 +1,6 @@
+/// © Copyright by Nechi. All rights reserved.
+
+
 import Renderer from "../renderer/Renderer.js";
 import Scene from "../renderer/Scene.js";
 import Camera from "../renderer/Camera.js";
