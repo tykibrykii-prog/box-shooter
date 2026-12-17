@@ -1,3 +1,4 @@
+/// Copyright by Nechi. All rights reserved.
 
 import RAPIER from "@dimforge/rapier3d-compat";
 
