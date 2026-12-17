@@ -1,3 +1,5 @@
+/// © Copyright by Nechi. All rights reserved.
+
 import * as THREE from "three";
 
 export default class Camera {
