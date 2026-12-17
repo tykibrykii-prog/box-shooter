@@ -1,3 +1,4 @@
+/// © Copyright by Nechi. All rights reserved.
 
 export default class Player {
     constructor(camera, input, physics) {
