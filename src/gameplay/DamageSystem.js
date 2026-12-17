@@ -1,3 +1,5 @@
+/// © Copyright by Nechi. All rights reserved.
+
 export default class DamageSystem {
     constructor() {
         this.totalDamage = 0;
