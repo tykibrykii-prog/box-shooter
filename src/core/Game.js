@@ -1,5 +1,7 @@
 /// © Copyright by Nechi. All rights reserved.
 
+/// I need to improve this code later
+
 
 import Renderer from "../renderer/Renderer.js";
 import Scene from "../renderer/Scene.js";
